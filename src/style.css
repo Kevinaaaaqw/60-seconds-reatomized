@@ -1,3 +1,8 @@
+/* 原生 #錨點跳轉（文章目錄）預留 sticky header 的 60px，與 router scrollBehavior 的 top 一致 */
+html {
+  scroll-padding-top: 60px;
+}
+
 a {
   font-weight: 500;
   text-decoration: inherit;

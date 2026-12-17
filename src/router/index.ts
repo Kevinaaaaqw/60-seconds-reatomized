@@ -53,6 +53,7 @@ const router = createRouter({
         if (to.hash) {
             return {
                 el: to.hash, // 錨點
+                top: 60, // App.vue 的 sticky header 高度，避免錨點被蓋住
                 behavior: 'smooth', // 平滑滾動
             };
         }

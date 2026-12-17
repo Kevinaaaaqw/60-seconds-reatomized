@@ -6,7 +6,7 @@ import { } from '@/api/index'
 
 <template>
   <div class="w-full min-h-100vh box-border font-DotGothic16">
-    <div>
+    <div class="sticky top-0 z-50">
       <Menu />
     </div>
     <div class=" flex-grow-1 flex justify-center">
