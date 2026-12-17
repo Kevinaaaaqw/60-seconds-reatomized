@@ -1,5 +1,15 @@
 # Vue 3 + TypeScript + Vite
 
+## 後端：Firebase
+
+本專案沒有自架後端，前端直接連 Firebase 專案 `thealldata-c75de`：
+
+- **Realtime Database**：文章存在 `artical/<articalId>`，讀寫在 `src/api/articlal/index.ts`
+- **Authentication**（Email / Password）：後台登入，見 `src/api/member/index.ts`；`/edit`、`/editArtical/:id` 的登入檢查在 `src/router/index.ts`
+- Firebase 設定寫在 `src/firebase/index.ts`（`.env` 未被讀取）
+
+`src/api/index.ts` 的 `http://localhost:3000` 只被已註解掉的 axios 寫法使用，目前沒有作用。
+
 This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
 
 Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
