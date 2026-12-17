@@ -108,8 +108,8 @@ watch(() => route.params.articalId, () => {
 
 <template>
   <!-- right / bottom 與 App.vue 的 el-backtop（.floating-btn）對齊，疊在它上方 -->
-  <!-- xl 以上改由右側 sticky 側欄顯示目錄 -->
-  <div v-if="anchors.length != 0" class="fixed z-40 right-12px bottom-68px w-44px h-44px rounded-full xl-hidden">
+  <!-- 2xl 以上改由文章右側的 sticky 目錄顯示 -->
+  <div v-if="anchors.length != 0" class="fixed z-40 right-12px bottom-68px w-44px h-44px rounded-full 2xl-hidden">
     <div @click="toggleAnchorEl" title="文章目錄"
       class="floating-btn absolute top-0 left-0 cursor-pointer duration-300">
       <Location class="w-24px" />
@@ -126,26 +126,28 @@ watch(() => route.params.articalId, () => {
       </div>
     </div>
   </div>
-  <!-- 文章 1000px + 間距 24px + 側欄 220px 當成一組置中，1280 寬剛好放得下 -->
-  <div class="w-full bg-deep_ocean_blue flex justify-center items-start gap-6 min-h-100vh">
+  <div class="w-full bg-deep_ocean_blue flex justify-center min-h-100vh">
     <div
-      class="w-95% max-w-1000px xl-w-1000px xl-shrink-0 h-fit bg-ocean_blue border-white border-1px border-solid rounded-sm my-5 p-5 box-border bg-texture text-white">
+      class="relative w-95% max-w-1000px h-fit bg-ocean_blue border-white border-1px border-solid rounded-sm my-5 p-5 box-border bg-texture text-white">
       <div class="w-full flex max-sm-flex-wrap gap-4 text-sm">
         <div>發布時間：{{ artica?.creat_time }}</div>
         <div>最後更新：{{ artica?.update_time }}</div>
       </div>
       <div ref="content" class="mt-5 ql-editor [&_img]:max-w-full" v-html="artica?.content">
       </div>
+      <!-- 文章維持置中，目錄掛在文章框右外側；兩側都要留 24+220px，所以 2xl（1536）以上才顯示 -->
+      <aside v-if="anchors.length != 0" class="hidden 2xl-block absolute top-0 bottom-0 left-full ml-6 w-220px">
+        <!-- top 80px = sticky header 60px + 與文章框相同的 20px 上邊距 -->
+        <div
+          class="sticky top-80px flex flex-col max-h-[calc(100vh_-_100px)] p-3 box-border bg-deep_ocean_blue border-1 border-solid border-white/60 rounded-xl shadow-lg text-white">
+          <div class="text-sm opacity-70 mb-2 px-1">文章目錄</div>
+          <nav class="overflow-y-auto flex flex-col">
+            <a v-for="i in anchors" :key="i.id" :title="i.text" class="text-base my-1 px-1 text-truncate"
+              :class="i.id === activeAnchorId ? 'text-amber' : 'text-white'" :href="'#' + i.id">{{ i.text }}</a>
+          </nav>
+        </div>
+      </aside>
     </div>
-    <!-- top 80px = sticky header 60px + 與文章框相同的 20px 上邊距 -->
-    <aside v-if="anchors.length != 0"
-      class="hidden xl-flex flex-col sticky top-80px shrink-0 w-220px max-h-[calc(100vh_-_100px)] my-5 p-3 box-border bg-deep_ocean_blue border-1 border-solid border-white/60 rounded-xl shadow-lg text-white">
-      <div class="text-sm opacity-70 mb-2 px-1">文章目錄</div>
-      <nav class="overflow-y-auto flex flex-col">
-        <a v-for="i in anchors" :key="i.id" :title="i.text" class="text-base my-1 px-1 text-truncate"
-          :class="i.id === activeAnchorId ? 'text-amber' : 'text-white'" :href="'#' + i.id">{{ i.text }}</a>
-      </nav>
-    </aside>
   </div>
 </template>
 <style scoped></style>
