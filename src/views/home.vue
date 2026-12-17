@@ -258,63 +258,63 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="w-90% text-2xl text-white justify-center grid grid-cols-[repeat(auto-fill,300px)] gap-2%">
-                    <a class="w-full"
+                <div class="w-90% text-2xl justify-center grid grid-cols-[repeat(auto-fill,300px)] gap-2%">
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue"
                         href="https://www.youtube.com/watch?v=Bm58IU1_oX4&list=PLB97681LDaD0DeVVcoZNfOPa1-KQXkPYn&ab_channel=%E8%A0%A2%E8%A0%A2"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hqdefault.jpg"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hqdefault.jpg"
                                 alt="【60 Seconds! 60秒核災生存】#1 新手教學：人生最重要的60秒!!">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">【60 Seconds! 60秒核災生存】#1 新手教學：人生最重要的60秒!!</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">【60 Seconds! 60秒核災生存】#1 新手教學：人生最重要的60秒!!</div>
                         <div class="mt-1 text-sm opacity-80">蠢蠢</div>
                     </a>
-                    <a class="w-full"
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue"
                         href="https://www.youtube.com/watch?v=RJzIuNroRMc&t=453s&ab_channel=%E7%86%8A%E8%B2%93%E5%9C%98%E5%9C%98"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hq720.webp"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hq720.webp"
                                 alt="【60 Seconds! Reatomized】瑪莉珍變異啦！最強戰鬥員上線中">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">【60 Seconds! Reatomized】瑪莉珍變異啦！最強戰鬥員上線中｜60秒末日生存重製版</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">【60 Seconds! Reatomized】瑪莉珍變異啦！最強戰鬥員上線中｜60秒末日生存重製版</div>
                         <div class="mt-1 text-sm opacity-80">熊貓團團</div>
                     </a>
-                    <a class="w-full"
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue"
                         href="https://www.youtube.com/watch?v=1jwyZ7TPxTs&ab_channel=%E8%80%81%E7%9A%AE%EF%BC%88Opchannel%EF%BC%89"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hq720(1).webp"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hq720(1).webp"
                                 alt="魔鬼教官的避難訓練 | 60 seconds 60秒末日生存 #00">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">魔鬼教官的避難訓練 | 60 seconds 60秒末日生存 #00</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">魔鬼教官的避難訓練 | 60 seconds 60秒末日生存 #00</div>
                         <div class="mt-1 text-sm opacity-80">老皮（Opchannel）</div>
                     </a>
-                    <a class="w-full" href="https://www.youtube.com/watch?v=Fb0hUAqTTCU&ab_channel=RobotGentleman"
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue" href="https://www.youtube.com/watch?v=Fb0hUAqTTCU&ab_channel=RobotGentleman"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hq720(2).webp"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hq720(2).webp"
                                 alt="Happy Birthday Mary Jane! ROCK ON!">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">Happy Birthday Mary Jane! ROCK ON!</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">Happy Birthday Mary Jane! ROCK ON!</div>
                         <div class="mt-1 text-sm opacity-80">Robot Gentleman</div>
                     </a>
-                    <a class="w-full"
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue"
                         href="https://www.youtube.com/watch?v=Lz_Hgp3s7LA&t=1234s&ab_channel=RobotGentleman"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hqdefault.webp"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hqdefault.webp"
                                 alt="Peaceful End of the World Lofi (Suburbia 1 hour)">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">Peaceful End of the World Lofi (Suburbia 1 hour)</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">Peaceful End of the World Lofi (Suburbia 1 hour)</div>
                         <div class="mt-1 text-sm opacity-80">Robot Gentleman</div>
                     </a>
-                    <a class="w-full" href="https://www.youtube.com/watch?v=tbU2joDtEEk&ab_channel=BilaitiPapad"
+                    <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue" href="https://www.youtube.com/watch?v=tbU2joDtEEk&ab_channel=BilaitiPapad"
                         target="_blank">
                         <div class="w-full overflow-hidden flex justify-center items-center">
-                            <img class="aspect-[7/4] object-cover w-100%" src="@/img/hqdefault(1).webp"
+                            <img class="aspect-[7/4] object-cover w-100% duration-300 group-hover:scale-105" src="@/img/hqdefault(1).webp"
                                 alt="1000 Days in 60 Seconds! - Longest Survival Record">
                         </div>
-                        <div class="mt-2 text-base leading-snug line-clamp-2">1000 Days in 60 Seconds! - Longest Survival Record</div>
+                        <div class="mt-2 text-base leading-snug line-clamp-2 group-hover:underline">1000 Days in 60 Seconds! - Longest Survival Record</div>
                         <div class="mt-1 text-sm opacity-80">Bilaiti Papad</div>
                     </a>
                 </div>
