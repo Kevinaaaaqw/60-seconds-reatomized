@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { vReveal } from '@/utils/reveal'
 
 const ted = ref()
 const tedRect = ref()
@@ -175,11 +176,11 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                <div v-reveal class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
                     <div ref="ted" class="bg-ted w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
                         <img src="@/img/dad.png" alt="dad" class="sm-hidden w-full h-full">
                     </div>
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents reveal-text">
                         <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Ted（泰德）
                         </div>
@@ -193,9 +194,9 @@ onUnmounted(() => {
                         </ul>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                <div v-reveal class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
 
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents reveal-text">
                         <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Dolores（多蘿莉絲）
                         </div>
@@ -212,11 +213,11 @@ onUnmounted(() => {
                         <img src="@/img/mom.png" alt="mom" class="sm-hidden w-full h-full">
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                <div v-reveal class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
                     <div ref="dauter" class="bg-dauter w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
                         <img src="@/img/dauter.png" alt="dauter" class="sm-hidden w-full h-full">
                     </div>
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents reveal-text">
                         <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Mary Jane（瑪麗·珍）
                         </div>
@@ -230,9 +231,9 @@ onUnmounted(() => {
                         </ul>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                <div v-reveal class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
 
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents reveal-text">
                         <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Timmy（提米）
                         </div>
@@ -360,4 +361,22 @@ onUnmounted(() => {
     background-position-x: var(--son_x);
 }
 
+/* 只動文字，不對立繪加 transform，以免影響 background-attachment: fixed 的效果 */
+.reveal-text > div,
+.reveal-text li {
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-pending .reveal-text > div,
+.reveal-pending .reveal-text li {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-text > div,
+    .reveal-text li {
+        transition: none;
+    }
+}
 </style>
