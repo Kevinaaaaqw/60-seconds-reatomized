@@ -64,7 +64,7 @@ onUnmounted(() => {
                 <el-icon>
                     <Burger />
                 </el-icon>
-                <span>Steam 全程就攻略</span>
+                <span>Steam 全成就攻略</span>
             </el-menu-item>
         </RouterLink>
         <RouterLink :to="{ name: 'article', params: { articalId: 'ItemIntroduction' } }">
