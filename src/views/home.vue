@@ -129,7 +129,7 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="w-90% text-2xl text-white flex flex-wrap gap-10 sm-gap-20">
+                <div class="w-90% text-2xl text-deep_ocean_blue flex flex-wrap gap-10 sm-gap-20">
                     <div class="max-sm-flex-wrap flex gap-10 sm-gap-4% w-100%">
                         <div class="text-6xl sm-text-8xl">
                             泰德
