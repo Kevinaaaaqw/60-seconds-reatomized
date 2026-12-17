@@ -175,78 +175,78 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-flex-wrap">
-                    <div ref="ted" class="bg-ted w-200px h-400px">
-                        <img src="@/img/dad.png" alt="dad" class="sm-hidden">
+                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                    <div ref="ted" class="bg-ted w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
+                        <img src="@/img/dad.png" alt="dad" class="sm-hidden w-full h-full">
                     </div>
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0">
-                        <div class="w-full text-2xl sm-text-4xl">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                        <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Ted（泰德）
                         </div>
-                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl">
-                            <li> 身份：父親
+                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl max-sm-contents">
+                            <li class="max-sm-col-start-2 max-sm-row-start-2"> 身份：父親
                             </li>
-                            <li> 特點：泰德是這個家庭的支柱，災難發生時一肩扛起所有家人與物資前往避難室，他的心理狀況和健康狀況對整個家庭的生存至關重要。
+                            <li class="max-sm-col-span-2"> 特點：泰德是這個家庭的支柱，災難發生時一肩扛起所有家人與物資前往避難室，他的心理狀況和健康狀況對整個家庭的生存至關重要。
                             </li>
-                            <li> 個性：責任感強，為了保護家庭，他會做出許多艱難的決策，但在長期生存下，承受巨大的心理壓力。
+                            <li class="max-sm-col-span-2"> 個性：責任感強，為了保護家庭，他會做出許多艱難的決策，但在長期生存下，承受巨大的心理壓力。
                             </li>
                         </ul>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-flex-wrap-reverse">
+                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
 
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0">
-                        <div class="w-full text-2xl sm-text-4xl">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                        <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Dolores（多蘿莉絲）
                         </div>
-                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl">
-                            <li> 身份：母親
+                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl max-sm-contents">
+                            <li class="max-sm-col-start-2 max-sm-row-start-2"> 身份：母親
                             </li>
-                            <li> 特點：多蘿莉絲是這個家庭的另一個核心成員，身體素質不亞於泰德。她是家中的可靠人物，尤其在食物和水分配方面十分理智。她的耐力較強，能承受更長的壓力和艱難環境。
+                            <li class="max-sm-col-span-2"> 特點：多蘿莉絲是這個家庭的另一個核心成員，身體素質不亞於泰德。她是家中的可靠人物，尤其在食物和水分配方面十分理智。她的耐力較強，能承受更長的壓力和艱難環境。
                             </li>
-                            <li> 個性：堅韌不拔，能在困難時刻保持冷靜並管理家庭內部事務。
+                            <li class="max-sm-col-span-2"> 個性：堅韌不拔，能在困難時刻保持冷靜並管理家庭內部事務。
                             </li>
                         </ul>
                     </div>
-                    <div ref="mom" class="bg-mom w-200px h-400px">
-                        <img src="@/img/mom.png" alt="mom" class="sm-hidden">
+                    <div ref="mom" class="bg-mom w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
+                        <img src="@/img/mom.png" alt="mom" class="sm-hidden w-full h-full">
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-flex-wrap">
-                    <div ref="dauter" class="bg-dauter w-200px h-400px">
-                        <img src="@/img/dauter.png" alt="dauter" class="sm-hidden">
+                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
+                    <div ref="dauter" class="bg-dauter w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
+                        <img src="@/img/dauter.png" alt="dauter" class="sm-hidden w-full h-full">
                     </div>
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0">
-                        <div class="w-full text-2xl sm-text-4xl">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                        <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Mary Jane（瑪麗·珍）
                         </div>
-                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl">
-                            <li> 身份：女兒
+                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl max-sm-contents">
+                            <li class="max-sm-col-start-2 max-sm-row-start-2"> 身份：女兒
                             </li>
-                            <li> 特點：瑪麗·珍是家庭中最年長的孩子，經常表現出一定的獨立性。她在特定情況下的表現會比成人更好，比如在避難所內的一些隨機事件中，她的活力和樂觀態度會幫助家庭度過難關。
+                            <li class="max-sm-col-span-2"> 特點：瑪麗·珍是家庭中最年長的孩子，經常表現出一定的獨立性。她在特定情況下的表現會比成人更好，比如在避難所內的一些隨機事件中，她的活力和樂觀態度會幫助家庭度過難關。
                             </li>
-                            <li> 個性：富有冒險精神，有時會顯得衝動，但也可以在危機中展現出非凡的勇氣。
+                            <li class="max-sm-col-span-2"> 個性：富有冒險精神，有時會顯得衝動，但也可以在危機中展現出非凡的勇氣。
                             </li>
                         </ul>
                     </div>
                 </div>
-                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-flex-wrap-reverse">
+                <div class="w-90% text-white flex justify-center sm-justify-between sm-gap-3% max-sm-grid max-sm-grid-cols-[100px_1fr] max-sm-grid-rows-[auto_1fr] max-sm-gap-4">
 
-                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0">
-                        <div class="w-full text-2xl sm-text-4xl">
+                    <div class="w-full sm-w-10% sm-flex-grow-1 mt-10 sm-mt-0 max-sm-contents">
+                        <div class="w-full text-2xl sm-text-4xl max-sm-col-start-2 max-sm-row-start-1">
                             Timmy（提米）
                         </div>
-                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl">
-                            <li> 身份：兒子
+                        <ul class="w-full flex flex-col gap-2rem box-border sm-text-xl max-sm-contents">
+                            <li class="max-sm-col-start-2 max-sm-row-start-2"> 身份：兒子
                             </li>
-                            <li> 特點：提米是家中最年幼的成員，但他的敏捷和靈活性在探索階段有時會成為一個優勢。在某些情況下，他能幫助家庭渡過難關，尤其在生存日數長的情況下，提米能夠在逆境中發揮作用。
+                            <li class="max-sm-col-span-2"> 特點：提米是家中最年幼的成員，但他的敏捷和靈活性在探索階段有時會成為一個優勢。在某些情況下，他能幫助家庭渡過難關，尤其在生存日數長的情況下，提米能夠在逆境中發揮作用。
                             </li>
-                            <li> 個性：充滿活力且樂觀，經常需要被保護，但在某些選擇上也會顯示出超乎年齡的智慧。
+                            <li class="max-sm-col-span-2"> 個性：充滿活力且樂觀，經常需要被保護，但在某些選擇上也會顯示出超乎年齡的智慧。
                             </li>
                         </ul>
                     </div>
-                    <div ref="son" class="bg-son w-200px h-400px">
-                        <img src="@/img/son.png" alt="son" class="sm-hidden">
+                    <div ref="son" class="bg-son w-100px h-200px sm-w-200px sm-h-400px max-sm-col-start-1 max-sm-row-start-1 max-sm-row-span-2">
+                        <img src="@/img/son.png" alt="son" class="sm-hidden w-full h-full">
                     </div>
                 </div>
             </div>
@@ -359,4 +359,5 @@ onUnmounted(() => {
     background-position-y: 50%;
     background-position-x: var(--son_x);
 }
+
 </style>
