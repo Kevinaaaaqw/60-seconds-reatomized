@@ -52,7 +52,7 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="relative w-99% sm-w-90% max-w-1000px h-0 p-b-40%">
+                <div class="relative w-99% sm-w-90% max-w-1000px aspect-video">
                     <iframe class="w-100% h-full absolute top-0 left-0" src="https://www.youtube.com/embed/xqC3Bu94eU8"
                         title="60 Seconds! Reatomized Game Trailer" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
