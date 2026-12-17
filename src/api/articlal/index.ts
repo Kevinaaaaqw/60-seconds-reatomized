@@ -34,6 +34,7 @@ type artical = { articalId: string }
 
 import { get, ref, update } from 'firebase/database';
 import { database } from '@/firebase';
+import { buildArticalUpdate } from '@/utils/articalUpdate';
 
 export const artical = (domainName: string, appPoolName: string) => {
     domainName
@@ -50,17 +51,14 @@ export const artical = (domainName: string, appPoolName: string) => {
         return await get(articalRef);
     }
 
-    const updateArtical = async (data: { articalId: string, data: string }) => {
+    const updateArtical = async (data: { articalId: string, data: string, name?: string }) => {
         const articalId = data.articalId;
         const articalRef = ref(database, "artical/" + articalId);
 
         const isHaveArtical = await get(articalRef)
         if (isHaveArtical.exists()) {
             try {
-                await update(articalRef, {
-                    update_time: new Date().toLocaleString(),
-                    content: data.data,
-                })
+                await update(articalRef, buildArticalUpdate(data.data, data.name, new Date().toLocaleString()))
 
                 return true
             } catch (error) {

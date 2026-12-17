@@ -5,13 +5,14 @@ import { QuillyEditor } from 'vue-quilly'
 import Quill from 'quill'
 import { Delta, Range } from 'quill/core'
 import { articalApi } from '@/api';
-import { ElButton } from 'element-plus'
-import { onAuthStateChanged, } from 'firebase/auth';
+import { ElButton, ElInput, ElMessage } from 'element-plus'
 import { auth } from '@/firebase';
 
 const route = useRoute()
 const router = useRouter()
 const articalId = ref()
+const articalName = ref('')
+const saving = ref(false)
 const { getArtical, updateArtical } = articalApi
 
 if (Array.isArray(route.params.articalId)) {
@@ -28,6 +29,7 @@ getArtical({ articalId: articalId.value }).then((snapshot) => {
     if (snapshot.exists()) {
         const data = snapshot.val();
         model.value = data.content;// 將數據作為 JSON 返回給前端
+        articalName.value = data.name ?? ''
     } else {
         model.value = '';// 將數據作為 JSON 返回給前端
         alert('無此文章')
@@ -43,6 +45,7 @@ watch(() => route.params.articalId, (newId) => {
         if (snapshot.exists()) {
             const data = snapshot.val();
             model.value = data.content;// 將數據作為 JSON 返回給前端
+            articalName.value = data.name ?? ''
         } else {
             model.value = '';// 將數據作為 JSON 返回給前端
             alert('無此文章')
@@ -87,36 +90,44 @@ const onTextChange = (({ delta }: { delta: Delta }) => (editorDelta.value = delt
 const onSelectionChange = ({ range }: { range: Range }) => (editorRange.value = range)
 const onEditorChange = () => { }
 
-const sendEdit = () => {
-    // updateArtical({ articalId: articalId.value, data: model.value }).then((res) => {
-    //     // router.push({ name: 'edit' })
-    // })
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            // 已登入
-            await updateArtical({ articalId: articalId.value, data: model.value }).then((res) => {
-                if (res) {
-                    router.push({ name: 'edit' })
-                }
-
-            })
+// 送出時登入狀態已由路由守衛確認過，直接讀 currentUser；舊寫法每按一次就多註冊一個監聽且從未解除
+const sendEdit = async () => {
+    if (saving.value) return
+    if (!auth.currentUser) {
+        ElMessage.error('登入已失效，請重新登入')
+        return
+    }
+    saving.value = true
+    try {
+        const ok = await updateArtical({ articalId: articalId.value, data: model.value, name: articalName.value })
+        if (ok) {
+            ElMessage.success('已儲存')
+            router.push({ name: 'edit' })
         } else {
-            // 未登入
-            alert("未登入");
+            ElMessage.error('儲存失敗，請稍後再試')
         }
-    })
-
+    } catch (err) {
+        ElMessage.error('儲存失敗：' + err)
+    } finally {
+        saving.value = false
+    }
 }
 </script>
 <template>
     <div class="bg-ocean_blue w-100% flex justify-center flex-wrap h-fit">
         <div class="w-90% max-w-1000px h-fit">
             <div class="bg-white h-fit min-h-100vh">
+                <div class="p-4 flex flex-col gap-2">
+                    <label for="artical-name" class="text-sm text-gray-600">文章分類名稱（列表與文章頁顯示用）</label>
+                    <ElInput id="artical-name" v-model="articalName" maxlength="50" placeholder="例如：全成就攻略" />
+                </div>
                 <QuillyEditor ref="editor" v-model="model" :options="options" @update:model-value="onModelValueChange"
                     @text-change="onTextChange" @selection-change="onSelectionChange" @editor-change="onEditorChange" />
-        
-                <ElButton  class="mt-10" @click="sendEdit" type="warning">
-                    送出
+            </div>
+            <!-- 固定在視窗底部，長文章不必捲到最後才能送出 -->
+            <div class="sticky bottom-0 z-10 bg-white border-t-1 border-t-solid border-t-gray-200 px-4 py-3 flex justify-end">
+                <ElButton type="warning" :loading="saving" @click="sendEdit">
+                    {{ saving ? '儲存中…' : '送出' }}
                 </ElButton>
             </div>
         </div>
