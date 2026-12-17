@@ -10,7 +10,7 @@
 - **`npm test` 會印出 UnoCSS 抓字型逾時錯誤**：Vitest 載入 `vite.config.ts` 的 UnoCSS（web fonts preset）時會去抓 Google Fonts，抓不到就印錯誤；測試結果不受影響。
 
 ## 畫面待處理（2026-12-17 手機 375 檢查）
-- **首頁 scrollWidth 541 > 螢幕 375**：超出的元素只看到被收進「…」的選單項目，但文章頁同一個選單沒有超出，原因待查；實際捲動測試捲不動。
+- **首頁手機寬度溢出，待真機確認**：預覽分頁不自動更新畫面（`requestAnimationFrame` 不執行）時量到 scrollWidth 541，來源是頂部 `el-menu` 4 個項目全部橫排、尚未出現「…」；以截圖強制更新後選單收成 2 連結 +「…」，scrollWidth 為 375。推斷為 Element Plus 要等畫面更新才計算收合，未驗證。確認方式：實體手機開首頁看能否左右滑，或 DevTools 量 `document.documentElement.scrollWidth`。
 - **首頁「故事」區白字配琥珀底**：對比度約 1.94，與先前影片標題同樣問題。
 - **首頁「角色介紹」圖片接近滿版高**：區塊總長 3482px。
 - **點擊區偏小**：首頁區塊導覽、footer 連結高度 20–24px。
