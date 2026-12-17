@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { ElBacktop } from 'element-plus'
 import Menu from '@/components/Menu.vue'
+import Footer from '@/components/Footer.vue'
 import { } from '@/api/index'
 </script>
 
 <template>
-  <div class="w-full min-h-100vh box-border font-DotGothic16">
+  <div class="w-full min-h-100vh box-border font-DotGothic16 flex flex-col">
     <div class="sticky top-0 z-50">
       <Menu />
     </div>
@@ -13,6 +14,7 @@ import { } from '@/api/index'
       <RouterView />
       <el-backtop :right="10" :bottom="10" />
     </div>
+    <Footer />
   </div>
 </template>
 
