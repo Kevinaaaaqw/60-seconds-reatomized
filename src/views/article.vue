@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ref, onMounted, watch, nextTick, Ref } from 'vue'
+import { ref, onMounted, onUnmounted, watch, nextTick, Ref } from 'vue'
 import { articalApi } from '@/api'
+import { getActiveAnchorId } from '@/utils/activeAnchor'
 import { useRoute } from 'vue-router'
 import { Location } from '@element-plus/icons-vue'
 
@@ -40,6 +41,7 @@ const fetchAndProcessArticleContent = (articalId: Ref) => {
         h2Elements?.forEach((h2) => {
           anchors.value.push({ id: h2.id, text: h2.textContent || '' }); // 將 h2 的 id 和內容存入 anchors 陣列
         });
+        updateActiveAnchor()
       })
 
     } else {
@@ -54,6 +56,19 @@ const isAnchorOpen = ref<boolean>(false)
 const toggleAnchorEl = () => {
   isAnchorOpen.value = !isAnchorOpen.value
 }
+
+// sticky header 高 60px，點目錄跳轉後標題停在 60；多留 20px 讓該標題算作目前段落
+const ACTIVE_ANCHOR_OFFSET = 80
+const activeAnchorId = ref<string | null>(null)
+const updateActiveAnchor = () => {
+  activeAnchorId.value = getActiveAnchorId(
+    anchors.value.map((a) => ({ id: a.id, top: document.getElementById(a.id)?.getBoundingClientRect().top ?? NaN })),
+    ACTIVE_ANCHOR_OFFSET,
+  )
+}
+onMounted(() => window.addEventListener('scroll', updateActiveAnchor, { passive: true }))
+onUnmounted(() => window.removeEventListener('scroll', updateActiveAnchor))
+
 onMounted(() => {
   if (Array.isArray(route.params.articalId)) {
     articalId.value = route.params.articalId[0]; // 使用第一個值
@@ -103,7 +118,8 @@ watch(() => route.params.articalId, () => {
       :class="{ 'p-1': isAnchorOpen, 'w-200px': isAnchorOpen, 'h-200px': isAnchorOpen, 'border-1': isAnchorOpen, 'p-0': !isAnchorOpen, 'w-0': !isAnchorOpen, 'h-0px': !isAnchorOpen, 'border-0': !isAnchorOpen }">
       <div class="w-full h-full px-10px pr-17px overflow-x-hidden overflow-y-scroll box-content">
         <div class="w-full flex" v-for="i in anchors">
-          <a :title="i.text" class="text-white text-lg my-1 text-truncate w-100%" :href="'#' + i.id">{{
+          <a :title="i.text" class="text-lg my-1 text-truncate w-100%"
+            :class="i.id === activeAnchorId ? 'text-amber' : 'text-white'" :href="'#' + i.id">{{
             i.text }}</a>
         </div>
       </div>
