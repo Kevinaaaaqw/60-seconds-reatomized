@@ -259,7 +259,7 @@ onUnmounted(() => {
                         </span>
                     </div>
                 </div>
-                <div class="w-90% text-2xl justify-center grid grid-cols-[repeat(auto-fill,300px)] gap-2%">
+                <div class="w-90% text-2xl justify-center grid grid-cols-[repeat(auto-fill,300px)] gap-x-2% gap-y-8">
                     <a class="group w-full text-deep_ocean_blue hover:text-deep_ocean_blue"
                         href="https://www.youtube.com/watch?v=Bm58IU1_oX4&list=PLB97681LDaD0DeVVcoZNfOPa1-KQXkPYn&ab_channel=%E8%A0%A2%E8%A0%A2"
                         target="_blank">
