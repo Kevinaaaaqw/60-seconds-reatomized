@@ -2,8 +2,9 @@
 import { ref, onMounted, onUnmounted, watch, nextTick, Ref } from 'vue'
 import { articalApi } from '@/api'
 import { getActiveAnchorId } from '@/utils/activeAnchor'
+import { TimeoutError } from '@/utils/withTimeout'
 import { useRoute } from 'vue-router'
-import { Location } from '@element-plus/icons-vue'
+import { Location, Warning, DocumentDelete } from '@element-plus/icons-vue'
 
 type artica = { content: string, creat_time: string, name: string, update_time: string }
 
@@ -25,9 +26,13 @@ const replaceWithNumberedString = (text: string, targetString: string, replaceme
 
 const content = ref<Element>();
 const anchors = ref<{ id: string, text: string }[]>([]);
+const loadState = ref<'loading' | 'ok' | 'notFound' | 'error'>('loading')
+const loadErrorReason = ref('')
 const fetchAndProcessArticleContent = (articalId: Ref) => {
+  loadState.value = 'loading'
   getArtical({ articalId: articalId.value }).then((snapshot) => {
     if (snapshot.exists()) {
+      loadState.value = 'ok'
       const data = snapshot.val();
       artica.value = data; // 將數據作為 JSON 返回給前端
 
@@ -45,10 +50,14 @@ const fetchAndProcessArticleContent = (articalId: Ref) => {
       })
 
     } else {
-      alert('無此文章');
+      anchors.value = []
+      loadState.value = 'notFound'
     }
   }).catch((err) => {
-    alert('錯誤' + err);
+    console.error(err)
+    anchors.value = []
+    loadErrorReason.value = err instanceof TimeoutError ? `連線逾時（${err.ms / 1000} 秒）` : '讀取資料時發生錯誤'
+    loadState.value = 'error'
   });
 };
 
@@ -129,12 +138,33 @@ watch(() => route.params.articalId, () => {
   <div class="w-full bg-deep_ocean_blue flex justify-center min-h-100vh">
     <div
       class="relative w-95% max-w-1000px h-fit bg-ocean_blue border-white border-1px border-solid rounded-sm my-5 p-5 box-border bg-texture text-white">
-      <div class="w-full flex max-sm-flex-wrap gap-4 text-sm">
-        <div>發布時間：{{ artica?.creat_time }}</div>
-        <div>最後更新：{{ artica?.update_time }}</div>
+      <div v-if="loadState === 'loading'" role="status" class="py-12 px-4 flex flex-col items-center gap-4">
+        <span class="article-spinner" aria-hidden="true"></span>
+        <p class="m-0">文章讀取中…</p>
       </div>
-      <div ref="content" class="mt-5 ql-editor [&_img]:max-w-full" v-html="artica?.content">
+      <div v-else-if="loadState === 'error' || loadState === 'notFound'" role="alert"
+        class="py-12 px-4 flex flex-col items-center text-center gap-2">
+        <component :is="loadState === 'error' ? Warning : DocumentDelete" class="w-12 h-12 text-amber" aria-hidden="true" />
+        <h1 class="m-0 mt-2 text-2xl">{{ loadState === 'error' ? '文章載入失敗' : '找不到這篇文章' }}</h1>
+        <p class="m-0">{{ loadState === 'error' ? '資料庫暫時連不上，請稍後再試。' : '網址可能打錯，或文章已被移除。' }}</p>
+        <p v-if="loadState === 'error'" class="m-0 text-sm text-white/70">原因：{{ loadErrorReason }}</p>
+        <button v-if="loadState === 'error'" type="button" @click="fetchAndProcessArticleContent(articalId)"
+          class="mt-4 min-h-44px px-5 rounded-md border-0 bg-amber text-deep_ocean_blue text-base cursor-pointer font-[inherit]">
+          重新載入
+        </button>
+        <RouterLink v-else :to="{ name: 'home' }"
+          class="mt-4 min-h-44px px-5 rounded-md bg-amber text-deep_ocean_blue hover:text-deep_ocean_blue inline-flex items-center">
+          回首頁
+        </RouterLink>
       </div>
+      <template v-else>
+        <div class="w-full flex max-sm-flex-wrap gap-4 text-sm">
+          <div>發布時間：{{ artica?.creat_time }}</div>
+          <div>最後更新：{{ artica?.update_time }}</div>
+        </div>
+        <div ref="content" class="mt-5 ql-editor [&_img]:max-w-full" v-html="artica?.content">
+        </div>
+      </template>
       <!-- 文章維持置中，目錄掛在文章框右外側；兩側都要留 24+220px，所以 2xl（1536）以上才顯示 -->
       <aside v-if="anchors.length != 0" class="hidden 2xl-block absolute top-0 bottom-0 left-full ml-6 w-220px">
         <!-- top 80px = sticky header 60px + 與文章框相同的 20px 上邊距 -->
@@ -150,4 +180,27 @@ watch(() => route.params.articalId, () => {
     </div>
   </div>
 </template>
-<style scoped></style>
+<style scoped>
+.article-spinner {
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 4px solid rgb(255 255 255 / 0.25);
+  border-top-color: #E1B43D;
+  border-radius: 50%;
+  animation: article-spin 0.9s linear infinite;
+}
+
+@keyframes article-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 減少動態時放慢而不是停掉：完全靜止的圓圈反而看起來像當掉 */
+@media (prefers-reduced-motion: reduce) {
+  .article-spinner {
+    animation-duration: 3s;
+  }
+}
+</style>

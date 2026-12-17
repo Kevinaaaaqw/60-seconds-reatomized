@@ -35,6 +35,9 @@ type artical = { articalId: string }
 import { get, ref, update } from 'firebase/database';
 import { database } from '@/firebase';
 import { buildArticalUpdate } from '@/utils/articalUpdate';
+import { withTimeout } from '@/utils/withTimeout';
+
+export const ARTICAL_READ_TIMEOUT_MS = 10000
 
 export const artical = (domainName: string, appPoolName: string) => {
     domainName
@@ -42,13 +45,13 @@ export const artical = (domainName: string, appPoolName: string) => {
 
     const getArticalList = async () => {
         const articalRef = ref(database, "artical");
-        return await get(articalRef)
+        return await withTimeout(get(articalRef), ARTICAL_READ_TIMEOUT_MS)
     }
 
     const getArtical = async (data: artical) => {
         const articalId = data.articalId;
         const articalRef = ref(database, "artical/" + articalId);
-        return await get(articalRef);
+        return await withTimeout(get(articalRef), ARTICAL_READ_TIMEOUT_MS);
     }
 
     const updateArtical = async (data: { articalId: string, data: string, name?: string }) => {
