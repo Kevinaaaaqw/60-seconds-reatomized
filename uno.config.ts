@@ -6,7 +6,7 @@ export default defineConfig({
     [
         'bg-home-image',
         {
-            'background-image': 'url(@/img/top_bg.png)',
+            'background-image': 'url(@/img/top_bg.jpg)',
             'background-size': 'cover',
             'background-attachment': 'fixed',
         },
