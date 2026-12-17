@@ -44,7 +44,7 @@ onUnmounted(() => {
                 </div>
             </div>
             <div id="gameIntroduce"
-                class="p-b-40 bg-texture bg-ocean_blue pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
+                class="p-b-10 bg-texture bg-ocean_blue pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
                 <div class="flag-amber">
                     <div class="text-xl sm-text-4xl">
                         <span>
@@ -120,7 +120,7 @@ onUnmounted(() => {
                 </div>
             </div>
             <div id="story"
-                class="p-b-40 bg-texture bg-amber pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
+                class="p-b-10 bg-texture bg-amber pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
                 <div class="flag-ocean_blue">
                     <div class="text-xl sm-text-4xl">
                         <span>
@@ -166,7 +166,7 @@ onUnmounted(() => {
                 </div>
             </div>
             <div id="role"
-                class="p-b-40 bg-texture bg-ocean_blue pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
+                class="p-b-10 bg-texture bg-ocean_blue pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
                 <div class="flag-amber">
                     <div class="text-xl sm-text-4xl">
                         <span>
@@ -250,7 +250,7 @@ onUnmounted(() => {
                 </div>
             </div>
             <div id="video"
-                class="p-b-40 bg-texture bg-amber pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
+                class="p-b-10 bg-texture bg-amber pt-6 px-2 sm-p-10 flex flex-col items-center gap-10 sm-gap-20">
                 <div class="flag-ocean_blue">
                     <div class="text-xl sm-text-4xl">
                         <span>
