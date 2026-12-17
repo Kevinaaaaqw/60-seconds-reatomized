@@ -1,6 +1,7 @@
 <template>
     <footer class="w-full bg-deep_ocean_blue text-white border-t-1 border-t-solid border-t-white/20">
-        <div class="max-w-1000px mx-auto px-5 py-8 sm-py-10 flex flex-col gap-6">
+        <!-- 手機版底部多留 128px，避免右下角兩顆浮動按鈕（44px×2 + 間距）蓋住聲明文字 -->
+        <div class="max-w-1000px mx-auto px-5 pt-8 pb-32 sm-py-10 flex flex-col gap-6">
             <div class="flex flex-col sm-flex-row sm-justify-between gap-6">
                 <RouterLink :to="{ name: 'home' }" class="flex items-center gap-3">
                     <img class="w-70px" src="@/img/game_logo_sh.png" alt="60 Seconds! Reatomized logo">

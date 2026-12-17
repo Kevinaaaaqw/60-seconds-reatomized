@@ -12,7 +12,7 @@ import { } from '@/api/index'
     </div>
     <div class=" flex-grow-1 flex justify-center">
       <RouterView />
-      <el-backtop :right="10" :bottom="10" />
+      <el-backtop class="floating-btn" :right="12" :bottom="12" />
     </div>
     <Footer />
   </div>

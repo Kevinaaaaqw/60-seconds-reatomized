@@ -3,6 +3,27 @@ html {
   scroll-padding-top: 60px;
 }
 
+/* 右下角浮動按鈕共用樣式：文章目錄按鈕（article.vue）與回到頂端（App.vue 的 el-backtop） */
+.floating-btn,
+.el-backtop.floating-btn {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0A4362;
+  color: #E1B43D;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.floating-btn:hover,
+.el-backtop.floating-btn:hover {
+  background-color: #2C6C8F;
+}
+
 a {
   font-weight: 500;
   text-decoration: inherit;

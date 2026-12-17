@@ -92,16 +92,18 @@ watch(() => route.params.articalId, () => {
 </script>
 
 <template>
-  <div v-if="anchors.length != 0" class="fixed right-10px bottom-80px w-40px h-40px rounded-full">
-    <div @click="toggleAnchorEl"
-      class="absolute top-0 left-0 w-40px h-40px rounded-full bg-white flex justify-center items-center cursor-pointer hover:bg-green/30 duration-300">
-      <Location class="w-30px" />
+  <!-- right / bottom 與 App.vue 的 el-backtop（.floating-btn）對齊，疊在它上方 -->
+  <div v-if="anchors.length != 0" class="fixed z-40 right-12px bottom-68px w-44px h-44px rounded-full">
+    <div @click="toggleAnchorEl" title="文章目錄"
+      class="floating-btn absolute top-0 left-0 cursor-pointer duration-300">
+      <Location class="w-24px" />
     </div>
-    <div class="absolute left-0 top-50% translate--100% rounded-xl bg-white box-border overflow-x-hidden duration-300"
-      :class="{ 'p-1': isAnchorOpen, 'w-200px': isAnchorOpen, 'h-200px': isAnchorOpen, 'p-0': !isAnchorOpen, 'w-0': !isAnchorOpen, 'h-0px': !isAnchorOpen }">
+    <div
+      class="absolute left--8px top-50% translate--100% rounded-xl bg-deep_ocean_blue border-solid border-white/60 shadow-lg box-border overflow-x-hidden duration-300"
+      :class="{ 'p-1': isAnchorOpen, 'w-200px': isAnchorOpen, 'h-200px': isAnchorOpen, 'border-1': isAnchorOpen, 'p-0': !isAnchorOpen, 'w-0': !isAnchorOpen, 'h-0px': !isAnchorOpen, 'border-0': !isAnchorOpen }">
       <div class="w-full h-full px-10px pr-17px overflow-x-hidden overflow-y-scroll box-content">
         <div class="w-full flex" v-for="i in anchors">
-          <a :title="i.text" class="text-black text-lg my-1 text-truncate w-100%" :href="'#' + i.id">{{
+          <a :title="i.text" class="text-white text-lg my-1 text-truncate w-100%" :href="'#' + i.id">{{
             i.text }}</a>
         </div>
       </div>
