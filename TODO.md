@@ -11,7 +11,6 @@
 
 ## 畫面待處理（2026-12-17 手機 375 檢查）
 - **首頁手機寬度溢出，待真機確認**：預覽分頁不自動更新畫面（`requestAnimationFrame` 不執行）時量到 scrollWidth 541，來源是頂部 `el-menu` 4 個項目全部橫排、尚未出現「…」；以截圖強制更新後選單收成 2 連結 +「…」，scrollWidth 為 375。推斷為 Element Plus 要等畫面更新才計算收合，未驗證。確認方式：實體手機開首頁看能否左右滑，或 DevTools 量 `document.documentElement.scrollWidth`。
-- **點擊區偏小**：首頁區塊導覽、footer 連結高度 20–24px。
 
 ## 尚未驗證
 - 文章目錄「目前段落」標示：預覽環境中程式捲動不觸發 scroll 事件，是以手動補發事件驗證；真人手指 / 滑鼠捲動未實測。

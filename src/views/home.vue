@@ -38,10 +38,10 @@ onUnmounted(() => {
             </div>
             <div class="mt-20 bg-deep_ocean_blue flex justify-center">
                 <div class="w-100% max-w-1000px flex justify-between sm-gap-5 m-x-5 text-md sm-text-2xl p-2">
-                    <router-link :to="{ name: 'home', hash: '#gameIntroduce' }">遊戲介紹</router-link>
-                    <router-link :to="{ name: 'home', hash: '#story' }">故事</router-link>
-                    <router-link :to="{ name: 'home', hash: '#role' }">角色介紹</router-link>
-                    <router-link :to="{ name: 'home', hash: '#video' }">推薦影片</router-link>
+                    <router-link :to="{ name: 'home', hash: '#gameIntroduce' }" class="inline-flex items-center min-h-44px">遊戲介紹</router-link>
+                    <router-link :to="{ name: 'home', hash: '#story' }" class="inline-flex items-center min-h-44px">故事</router-link>
+                    <router-link :to="{ name: 'home', hash: '#role' }" class="inline-flex items-center min-h-44px">角色介紹</router-link>
+                    <router-link :to="{ name: 'home', hash: '#video' }" class="inline-flex items-center min-h-44px">推薦影片</router-link>
                 </div>
             </div>
             <div id="gameIntroduce"
