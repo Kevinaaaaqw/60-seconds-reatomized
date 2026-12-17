@@ -67,34 +67,54 @@ onUnmounted(() => {
                         遊戲流程介紹：
                     </div><br>
                     《60 Seconds! Reatomized》是一款生存策略遊戲，玩家需要在末日來臨前的60秒內，從家中收集資源並帶領家庭成員躲入避難所，然後在地堡中面對長時間的核後生存挑戰。<br><br>
-                    <ul class="flex flex-col gap-1rem sm-gap-2rem">
-                        <li> 準備階段（60秒倒數）：
-                            <div class="max-sm-mt-2 sm-ps-1rem">
+                    <ol class="list-none p-0 m-0 grid grid-cols-1 md-grid-cols-2 lg-grid-cols-3 gap-4 sm-gap-6">
+                        <li class="p-4 sm-p-6 bg-deep_ocean_blue/80 border-1 border-solid border-white/40 rounded-lg">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="shrink-0 w-10 h-10 rounded-full bg-amber text-deep_ocean_blue flex items-center justify-center text-xl">1</span>
+                                <span class="text-amber text-lg sm-text-2xl">準備階段（60秒倒數）</span>
+                            </div>
+                            <div class="text-sm sm-text-lg leading-relaxed">
                                 玩家需要在60秒內在家中快速探索，收集生存所需的物資，例如食物、水、醫療包、武器、地圖等。也要決定是否救出家庭成員。家中分佈著各種物品，玩家必須在有限的時間內做出取捨。
                             </div>
                         </li>
-                        <li> 生存階段（避難所生活）：
-                            <div class="max-sm-mt-2 sm-ps-1rem">
+                        <li class="p-4 sm-p-6 bg-deep_ocean_blue/80 border-1 border-solid border-white/40 rounded-lg">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="shrink-0 w-10 h-10 rounded-full bg-amber text-deep_ocean_blue flex items-center justify-center text-xl">2</span>
+                                <span class="text-amber text-lg sm-text-2xl">生存階段（避難所生活）</span>
+                            </div>
+                            <div class="text-sm sm-text-lg leading-relaxed">
                                 進入避難所後，遊戲進入生存階段。玩家每天需要管理食物和水的分配，照顧家庭成員的健康，同時應對隨機事件，比如外界突襲、疾病、補給減少等。這個階段的挑戰來自如何有效分配有限的資源，並做出生死攸關的決策。
                             </div>
                         </li>
-                        <li> 外出探索：
-                            <div class="max-sm-mt-2 sm-ps-1rem">
+                        <li class="p-4 sm-p-6 bg-deep_ocean_blue/80 border-1 border-solid border-white/40 rounded-lg">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="shrink-0 w-10 h-10 rounded-full bg-amber text-deep_ocean_blue flex items-center justify-center text-xl">3</span>
+                                <span class="text-amber text-lg sm-text-2xl">外出探索</span>
+                            </div>
+                            <div class="text-sm sm-text-lg leading-relaxed">
                                 在某些情況下，玩家可以派遣家庭成員外出探索，尋找更多資源或逃離的方法。然而，外出可能會遇到危險，需要玩家評估風險和收益。
                             </div>
                         </li>
-                        <li> 隨機事件與選擇：
-                            <div class="max-sm-mt-2 sm-ps-1rem">
+                        <li class="p-4 sm-p-6 bg-deep_ocean_blue/80 border-1 border-solid border-white/40 rounded-lg">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="shrink-0 w-10 h-10 rounded-full bg-amber text-deep_ocean_blue flex items-center justify-center text-xl">4</span>
+                                <span class="text-amber text-lg sm-text-2xl">隨機事件與選擇</span>
+                            </div>
+                            <div class="text-sm sm-text-lg leading-relaxed">
                                 遊戲中會不斷出現隨機事件，玩家需要根據事件做出選擇，這些選擇將影響家庭的生存狀況。有時是來自外界的幫助，有時則是新的危機，玩家必須權衡利弊。
                             </div>
                         </li>
-                        <li> 結局：
-                            <div class="max-sm-mt-2 sm-ps-1rem">
+                        <li class="p-4 sm-p-6 bg-deep_ocean_blue/80 border-1 border-solid border-white/40 rounded-lg">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="shrink-0 w-10 h-10 rounded-full bg-amber text-deep_ocean_blue flex items-center justify-center text-xl">5</span>
+                                <span class="text-amber text-lg sm-text-2xl">結局</span>
+                            </div>
+                            <div class="text-sm sm-text-lg leading-relaxed">
                                 根據玩家的決策和資源管理，遊戲會有不同的結局，可能是成功存活，或者失敗並全家滅亡。
                             </div>
                         </li>
-                    </ul>
-                    <div class="max-sm-mt-2">
+                    </ol>
+                    <div class="mt-6 sm-mt-10">
                         這款遊戲充滿了緊張刺激的抉擇，每次遊玩都有不同的結局與變化，考驗玩家的應變能力和戰略規劃。
                     </div>
                 </div>
