@@ -14,7 +14,7 @@
 
 - **Element Plus 只載用到的元件**：沒有 `app.use(ElementPlus)`。用到新元件時，在該檔 `import { ElXxx } from 'element-plus'`，並在 `src/main.ts` 補一行 `import 'element-plus/es/components/<元件>/style/css'`，漏了就沒有樣式。
 - **Firebase 用到才下載**：首頁不載入。不要在 `main.ts`、`App.vue`、`router/index.ts` 直接 import `@/firebase` 或 `@/api`，否則每頁又會載入。
-- **部署後舊分頁會自動重新整理一次**：部署會換掉 JS 檔名，部署前就開著的分頁換頁時要不到舊檔，由 `src/router/reloadOnStaleChunk.ts` 重新整理並前往目標頁。重新整理會清掉未送出的編輯內容；同一頁 60 秒內只試一次。
+- **部署後舊分頁會自動重新整理一次**：部署會換掉 JS 檔名，部署前就開著的分頁換頁時要不到舊檔，由 `src/router/reloadOnStaleChunk.ts` 重新整理並前往目標頁。編輯頁有未送出的內容時，換頁前會先詢問；同一頁 60 秒內只試一次。
 
 ## 測試
 

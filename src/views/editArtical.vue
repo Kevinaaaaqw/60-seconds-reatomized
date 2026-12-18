@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { watch, ref, onMounted } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { watch, ref, nextTick, onBeforeUnmount, onMounted } from 'vue'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import { QuillyEditor } from 'vue-quilly'
 import Quill from 'quill'
 import { Delta, Range } from 'quill/core'
 import { articalApi } from '@/api';
 import { ElButton, ElInput, ElMessage } from 'element-plus'
 import { auth } from '@/firebase';
+import { hasUnsavedChanges } from '@/utils/unsavedChanges'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,6 +15,32 @@ const articalId = ref()
 const articalName = ref('')
 const saving = ref(false)
 const { getArtical, updateArtical } = articalApi
+
+const currentDraft = () => ({ content: model.value, name: articalName.value })
+let savedDraft: ReturnType<typeof currentDraft> | null = null
+// 編輯器載入時會自行整理內容（例如合併連續空白），要等它整理完再記，否則沒改過也會被當成有修改
+const rememberLoaded = async () => {
+    await nextTick()
+    savedDraft = currentDraft()
+}
+const isDirty = () => hasUnsavedChanges(savedDraft, currentDraft())
+
+let leaveConfirmed = false
+onBeforeRouteLeave(() => {
+    if (!isDirty()) return true
+    leaveConfirmed = window.confirm('文章還沒儲存，確定要離開嗎？')
+    return leaveConfirmed
+})
+
+const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+    // 已確認離開後，換頁若觸發自動重新整理（reloadOnStaleChunk）不必再問一次
+    if (leaveConfirmed || !isDirty()) return
+    event.preventDefault()
+    // 舊版瀏覽器只認 returnValue
+    event.returnValue = true
+}
+onMounted(() => window.addEventListener('beforeunload', warnBeforeUnload))
+onBeforeUnmount(() => window.removeEventListener('beforeunload', warnBeforeUnload))
 
 if (Array.isArray(route.params.articalId)) {
     articalId.value = route.params.articalId[0]; // 使用第一個值
@@ -34,7 +61,7 @@ getArtical({ articalId: articalId.value }).then((snapshot) => {
         model.value = '';// 將數據作為 JSON 返回給前端
         alert('無此文章')
     }
-}).catch((err) => {
+}).then(rememberLoaded).catch((err) => {
     alert('錯誤' + err)
 })
 
@@ -50,7 +77,7 @@ watch(() => route.params.articalId, (newId) => {
             model.value = '';// 將數據作為 JSON 返回給前端
             alert('無此文章')
         }
-    }).catch((err) => {
+    }).then(rememberLoaded).catch((err) => {
         alert('錯誤' + err)
     })
 })
@@ -98,9 +125,11 @@ const sendEdit = async () => {
         return
     }
     saving.value = true
+    const sending = currentDraft()
     try {
-        const ok = await updateArtical({ articalId: articalId.value, data: model.value, name: articalName.value })
+        const ok = await updateArtical({ articalId: articalId.value, data: sending.content, name: sending.name })
         if (ok) {
+            savedDraft = sending
             ElMessage.success('已儲存')
             router.push({ name: 'edit' })
         } else {
