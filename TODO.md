@@ -2,7 +2,6 @@
 
 ## 已知問題
 - **Firebase Realtime Database 曾被停用**：2026-12-17 發現回應 HTTP 423（deactivated），已在 console 按 Enable 恢復，`artical` 資料仍在。停用原因不明，之後可能再發生。文章讀取已加 10 秒逾時（`src/utils/withTimeout.ts`），前台文章頁逾時會顯示錯誤與「重新載入」；停用狀態下是否同樣走到逾時未實測（只測過網址不存在的情況）。
-- **Firebase 寫入權限待確認**：Firebase 設定是公開的，文章能否被別人修改取決於 console 的設定，2026-12-19 尚未確認。要看 Realtime Database「規則」的 `.write`，以及 Authentication 是否開放自行註冊（規則若只要求登入，開放註冊等於任何人都能改）。
 - **`artical/ItemIntr`**：資料庫中存在此 key，但前端選單沒有連結，用途待確認。
 
 - **`npm test` 會印出 UnoCSS 抓字型逾時錯誤**：Vitest 載入 `vite.config.ts` 的 UnoCSS（web fonts preset）時會去抓 Google Fonts，抓不到就印錯誤；測試結果不受影響。

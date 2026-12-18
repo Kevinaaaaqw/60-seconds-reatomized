@@ -6,7 +6,8 @@
 
 - **Realtime Database**：文章存在 `artical/<articalId>`，讀寫在 `src/api/articlal/index.ts`
 - **Authentication**（Email / Password）：後台登入，見 `src/api/member/index.ts`；`/edit`、`/editArtical/:id` 的登入檢查在 `src/router/index.ts`，規則在 `src/router/authRedirect.ts`
-- Firebase 設定寫在 `src/firebase/index.ts`，沒有使用 `.env`。這些是可公開的前端設定；資料能否被別人修改，取決於 Realtime Database 的安全規則（目前規則尚未確認，見 `TODO.md`）
+- Firebase 設定寫在 `src/firebase/index.ts`，沒有使用 `.env`。這些是可公開的前端設定
+- **資料庫規則**（Firebase console → Realtime Database → Rules，2026-12-19 確認）：任何人可讀，只有指定的後台帳號（以 `auth.uid` 比對）可寫；實測未登入寫入會被拒絕。若刪除後台帳號重建，要核對新帳號的 User UID 是否與規則相同，不同就更新規則，否則無法儲存文章
 
 `src/api/index.ts` 的 `http://localhost:3000` 只被已註解掉的 axios 寫法使用，目前沒有作用。
 
