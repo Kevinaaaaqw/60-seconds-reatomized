@@ -8,12 +8,17 @@ import { articalApi } from '@/api';
 import { ElButton, ElInput, ElMessage } from 'element-plus'
 import { auth } from '@/firebase';
 import { hasUnsavedChanges } from '@/utils/unsavedChanges'
+import { saveErrorText, submitLabel, type LoadState } from '@/utils/adminStatus'
+import { withTimeout } from '@/utils/withTimeout'
+
+const SAVE_TIMEOUT_MS = 10000
 
 const route = useRoute()
 const router = useRouter()
 const articalId = ref()
 const articalName = ref('')
 const saving = ref(false)
+const loadState = ref<LoadState>('loading')
 const { getArtical, updateArtical } = articalApi
 
 const currentDraft = () => ({ content: model.value, name: articalName.value })
@@ -52,34 +57,32 @@ if (Array.isArray(route.params.articalId)) {
 //     model.value = res.data.content
 // })
 
-getArtical({ articalId: articalId.value }).then((snapshot) => {
-    if (snapshot.exists()) {
-        const data = snapshot.val();
-        model.value = data.content;// 將數據作為 JSON 返回給前端
-        articalName.value = data.name ?? ''
-    } else {
-        model.value = '';// 將數據作為 JSON 返回給前端
-        alert('無此文章')
+const loadArtical = async () => {
+    const loadingId = articalId.value
+    loadState.value = 'loading'
+    try {
+        const snapshot = await getArtical({ articalId: loadingId })
+        // 等待期間已切換到別篇，舊的回應不能蓋到新文章
+        if (loadingId !== articalId.value) return
+        const exists = snapshot.exists()
+        const data = exists ? snapshot.val() : null
+        model.value = data?.content ?? ''
+        if (exists) articalName.value = data.name ?? ''
+        await rememberLoaded()
+        loadState.value = exists ? 'ready' : 'missing'
+        if (!exists) alert('無此文章')
+    } catch (err) {
+        if (loadingId !== articalId.value) return
+        loadState.value = 'failed'
+        console.error(err)
+        alert('文章讀取失敗，請重新整理')
     }
-}).then(rememberLoaded).catch((err) => {
-    alert('錯誤' + err)
-})
+}
+loadArtical()
 
 watch(() => route.params.articalId, (newId) => {
     articalId.value = newId
-
-    getArtical({ articalId: articalId.value }).then((snapshot) => {
-        if (snapshot.exists()) {
-            const data = snapshot.val();
-            model.value = data.content;// 將數據作為 JSON 返回給前端
-            articalName.value = data.name ?? ''
-        } else {
-            model.value = '';// 將數據作為 JSON 返回給前端
-            alert('無此文章')
-        }
-    }).then(rememberLoaded).catch((err) => {
-        alert('錯誤' + err)
-    })
+    loadArtical()
 })
 
 let quill: Quill | null = null
@@ -119,7 +122,8 @@ const onEditorChange = () => { }
 
 // 送出時登入狀態已由路由守衛確認過，直接讀 currentUser；舊寫法每按一次就多註冊一個監聽且從未解除
 const sendEdit = async () => {
-    if (saving.value) return
+    // 文章沒載入成功時編輯器是空的，送出會把整篇蓋成空白
+    if (saving.value || loadState.value !== 'ready') return
     if (!auth.currentUser) {
         ElMessage.error('登入已失效，請重新登入')
         return
@@ -127,7 +131,10 @@ const sendEdit = async () => {
     saving.value = true
     const sending = currentDraft()
     try {
-        const ok = await updateArtical({ articalId: articalId.value, data: sending.content, name: sending.name })
+        const ok = await withTimeout(
+            updateArtical({ articalId: articalId.value, data: sending.content, name: sending.name }),
+            SAVE_TIMEOUT_MS
+        )
         if (ok) {
             savedDraft = sending
             ElMessage.success('已儲存')
@@ -136,7 +143,7 @@ const sendEdit = async () => {
             ElMessage.error('儲存失敗，請稍後再試')
         }
     } catch (err) {
-        ElMessage.error('儲存失敗：' + err)
+        ElMessage({ type: 'error', message: saveErrorText(err), duration: 10000, showClose: true })
     } finally {
         saving.value = false
     }
@@ -155,8 +162,9 @@ const sendEdit = async () => {
             </div>
             <!-- 固定在視窗底部，長文章不必捲到最後才能送出 -->
             <div class="sticky bottom-0 z-10 bg-white border-t-1 border-t-solid border-t-gray-200 px-4 py-3 flex justify-end">
-                <ElButton type="warning" :loading="saving" @click="sendEdit">
-                    {{ saving ? '儲存中…' : '送出' }}
+                <ElButton type="warning" :loading="saving || loadState === 'loading'"
+                    :disabled="loadState !== 'ready'" @click="sendEdit">
+                    {{ submitLabel(loadState, saving) }}
                 </ElButton>
             </div>
         </div>

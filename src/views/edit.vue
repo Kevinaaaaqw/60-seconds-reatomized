@@ -3,6 +3,7 @@ import { articalApi } from '@/api'
 import { ElTable, ElTableColumn, ElButton, } from 'element-plus';
 import { onMounted, ref, type CSSProperties } from 'vue'
 import { useRouter } from 'vue-router'
+import { listEmptyText, type LoadState } from '@/utils/adminStatus'
 
 const router = useRouter()
 const { getArticalList } = articalApi
@@ -13,6 +14,7 @@ type artical = Array<{
     update_time: string
 }>
 const articalListData = ref<artical>([])
+const loadState = ref<LoadState>('loading')
 
 onMounted(async () => {
 
@@ -21,6 +23,7 @@ onMounted(async () => {
     // })
 
     getArticalList().then((snapshot) => {
+        loadState.value = 'ready'
         if (snapshot.exists()) {
             const data: artical = Object.keys(snapshot.val()).map((key) => {
                 return {
@@ -36,8 +39,8 @@ onMounted(async () => {
             return []
         }
     }).catch((error) => {
+        loadState.value = 'failed'
         console.log(error);
-
     })
 })
 
@@ -58,7 +61,7 @@ const cellStyle = (): CSSProperties => {
 </script>
 <template>
     <div class="w-90%">
-        <el-table :header-cell-style="headerCellStyle" :cell-style="cellStyle" empty-text="查無資料" border
+        <el-table :header-cell-style="headerCellStyle" :cell-style="cellStyle" :empty-text="listEmptyText(loadState)" border
             class="mb-4 mt-3" :data="articalListData">
             <el-table-column align="center" prop="articalId" label="文章Id" />
             <el-table-column align="center" prop="name" label="文章分類名稱" />
