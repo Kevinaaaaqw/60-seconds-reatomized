@@ -2,7 +2,6 @@
 import { ElBacktop } from 'element-plus'
 import Menu from '@/components/Menu.vue'
 import Footer from '@/components/Footer.vue'
-import { } from '@/api/index'
 </script>
 
 <template>

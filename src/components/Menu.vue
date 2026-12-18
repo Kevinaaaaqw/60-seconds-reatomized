@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Burger, Cherry, Discount } from '@element-plus/icons-vue'
 import { ref, watch, onMounted, onUnmounted } from 'vue'
-import { ElMenu, ElMenuItem } from 'element-plus'
+import { ElIcon, ElMenu, ElMenuItem } from 'element-plus'
 import {
     useRoute,
     //  useRouter

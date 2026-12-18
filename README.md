@@ -5,10 +5,15 @@
 本專案沒有自架後端，前端直接連 Firebase 專案 `thealldata-c75de`：
 
 - **Realtime Database**：文章存在 `artical/<articalId>`，讀寫在 `src/api/articlal/index.ts`
-- **Authentication**（Email / Password）：後台登入，見 `src/api/member/index.ts`；`/edit`、`/editArtical/:id` 的登入檢查在 `src/router/index.ts`
+- **Authentication**（Email / Password）：後台登入，見 `src/api/member/index.ts`；`/edit`、`/editArtical/:id` 的登入檢查在 `src/router/index.ts`，規則在 `src/router/authRedirect.ts`
 - Firebase 設定寫在 `src/firebase/index.ts`（`.env` 未被讀取）
 
 `src/api/index.ts` 的 `http://localhost:3000` 只被已註解掉的 axios 寫法使用，目前沒有作用。
+
+## 載入方式
+
+- **Element Plus 只載用到的元件**：沒有 `app.use(ElementPlus)`。用到新元件時，在該檔 `import { ElXxx } from 'element-plus'`，並在 `src/main.ts` 補一行 `import 'element-plus/es/components/<元件>/style/css'`，漏了就沒有樣式。
+- **Firebase 用到才下載**：首頁不載入。不要在 `main.ts`、`App.vue`、`router/index.ts` 直接 import `@/firebase` 或 `@/api`，否則每頁又會載入。
 
 ## 測試
 

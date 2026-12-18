@@ -1,9 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router'
-// import { memberApi } from '@/api'
-import {
-    onAuthStateChanged,
-} from 'firebase/auth';
-import { auth } from '@/firebase';
+import { authRedirect } from './authRedirect'
+
+const isLoggedIn = async () => {
+    const { auth } = await import('@/firebase')
+    await auth.authStateReady()
+    return auth.currentUser !== null
+}
 
 // 已占用 name toDoList
 const router = createRouter({
@@ -61,53 +63,13 @@ const router = createRouter({
     }
 })
 
-router.beforeEach((to, from, next) => {
-    from
+router.beforeEach((to) => {
     const { title } = to.meta;
     const defaultTitle = '60秒核災生存-加強重製版';
     // const defaultDescription = '';
 
     document.title = (title || defaultTitle) as string
 
-    const needCheckRoutes = ['edit', 'editArtical'];
-    // const { checkLogin } = memberApi;
-    // 檢查是否需要驗證登入
-    if (needCheckRoutes.includes(to.name as string)) {
-        // checkLogin()
-        //     .then(() => {
-        //         next(); // 登錄成功，繼續跳轉
-        //     })
-        //     .catch(() => {
-        //         next({ name: 'logIn' }); // 如果未登入，重定向到登入頁面
-        //     });
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // 已登入
-                next();
-            } else {
-                // 未登入
-                next({ name: 'logIn' });
-            }
-        });
-    } else if (to.name === 'logIn') {
-        // checkLogin()
-        //     .then(() => {
-        //         next({ name: 'edit' }); // 如果已登入，直接跳轉到文章編輯頁面
-        //     })
-        //     .catch(() => {
-        //         next(); // 未登入，進入登入頁面
-        //     });
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // 已登入
-                next({ name: 'edit' }); // 如果已登入，直接跳轉到文章編輯頁面
-            } else {
-                // 未登入
-                next(); // 未登入，進入登入頁面
-            }
-        });
-    } else {
-        next(); // 對於其他不需要驗證的路由，直接放行
-    }
+    return authRedirect(to.name, isLoggedIn)
 })
 export default router
