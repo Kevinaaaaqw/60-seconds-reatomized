@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { authRedirect } from './authRedirect'
+import { reloadOnStaleChunk } from './reloadOnStaleChunk'
 
 const isLoggedIn = async () => {
     const { auth } = await import('@/firebase')
@@ -72,4 +73,7 @@ router.beforeEach((to) => {
 
     return authRedirect(to.name, isLoggedIn)
 })
+
+reloadOnStaleChunk(router)
+
 export default router
